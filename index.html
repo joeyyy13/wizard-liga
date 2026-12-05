@@ -450,7 +450,7 @@ input,textarea,select{font-size:16px}
 .hpt:active{transform:scale(.97)}.hpt .hx.hxb{width:58px;height:66px;margin-bottom:4px}
 .hpt b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hpt small{font-size:11.5px;font-weight:700}.hpt em{font-style:normal;font-size:11px;color:var(--mut)}
 .hpk{position:absolute;top:7px;left:9px;font-size:12px;font-weight:800;color:var(--mut)}
-.hsea{text-align:center;font-weight:800;font-size:17px;letter-spacing:.04em;margin:2px 0 14px;background:linear-gradient(100deg,transparent 36%,rgba(255,255,255,.95) 50%,transparent 64%) 100% 0/250% 100% no-repeat,linear-gradient(90deg,#8a4fff,#ffb21f) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hseaSh 3.8s ease-in-out infinite}
+.hsea{text-align:center;font-weight:800;font-size:17px;letter-spacing:.04em;margin:2px 0 14px;background:linear-gradient(100deg,transparent 36%,rgba(255,255,255,.95) 50%,transparent 64%) 100% 0/250% 100% no-repeat,linear-gradient(90deg,#8a4fff,#ffb21f) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hseaSh 7.5s ease-in-out infinite}
 @keyframes hseaSh{0%{background-position:100% 0,0 0}60%,100%{background-position:0% 0,0 0}}
 @media (prefers-reduced-motion:reduce){.hsea{animation:none}}
 .hsum{font-size:12px;color:var(--mut);margin:-6px 2px 12px}
@@ -1768,7 +1768,7 @@ function gamesHtml(){
   L.forEach(function(g){
     var dd=hDate(g.d);if(dd!==day){day=dd;h+='<div class="hlab" style="margin-top:12px"><span>'+dd+'</span></div>'}
     var T=g.T,tt=totals(T,T.rounds.length),ord=T.names.map(function(_,i){return i}).sort(function(a,b){return tt[b]-tt[a]}),ct=g.d>=RANK_START&&!g.x;
-    h+='<button class="gr c'+(ct?"g":"n")+'" data-a="hx" data-h="game" data-g="'+g.id+'"><span class="av">'+(g.k==="cl"?"🏆":"⚽")+'</span><span class="gc"><b class="gl">'+new Date(g.d).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+' Uhr · '+(g.k==="cl"?"Championsleague":"Kreisliga")+'</b><small>'+ord.map(function(i){return esc(T.names[i])+" "+tt[i]}).join(" · ")+'</small></span><span class="gd">'+(ct?"":"nicht gewertet")+'</span></button>'
+    h+='<button class="gr c'+(ct?"g":"n")+'" data-a="hx" data-h="game" data-g="'+g.id+'"><span class="av">'+(g.k==="cl"?"🏆":"⚽")+'</span><span class="gc"><b class="gl">'+(g.k==="cl"?"Championsleague":"Kreisliga")+' · '+new Date(g.d).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+' Uhr</b><small>'+ord.map(function(i){return esc(T.names[i])+" "+tt[i]}).join(" · ")+'</small></span><span class="gd">'+(ct?"":"nicht gewertet")+'</span></button>'
   });
   return h}
 function histRender(){var ov=$("hov");if(!ov){ov=document.createElement("div");ov.id="hov";ov.className="hov";document.body.appendChild(ov)}ov.classList.add("on");document.documentElement.style.overflow="hidden";
@@ -1799,7 +1799,7 @@ function histRender(){var ov=$("hov");if(!ov){ov=document.createElement("div");o
     h='<div class="hh"><button class="hb" data-a="hx" data-h="back">‹</button><b>'+lgName(G.k)+' · '+hDate(G.d)+'</b></div><div class="note" style="margin-bottom:6px">Nur ansehen – nicht bearbeitbar'+(G.x||G.d<RANK_START?" · ⛔ nicht in der Wertung":"")+'</div>'+tabs([["e","Ergebnis"],["b","Block"],["s","Statistik"],["c","Diagramm"]],H.gt,"gtab");
     if(H.gt==="b")h+=blockHtml(T,null);else if(H.gt==="s")h+=statsHtml(T);else if(H.gt==="c")h+=chartHtml(T);
     else{var tt=totals(T,T.rounds.length);h+=T.names.map(function(n,i){return {n:n,i:i}}).sort(function(a,b){return tt[b.i]-tt[a.i]}).map(function(x){var o=outc(T,G.k,x.i);return gRow(o,esc(x.n),o.l,o.pts+" Pkt")}).join("")}
-    if(role==="cl"||role==="kl"){h+='<div class="row2" style="margin-top:14px">'+(G.d>=RANK_START?'<button class="ib" data-a="hx" data-h="gx" data-g="'+G.id+'">'+(G.x?"In Wertung aufnehmen":"Aus Rank-Wertung nehmen")+'</button>':"")+'<button class="ib dng" data-a="hx" data-h="gdel" data-g="'+G.id+'">Spiel löschen</button></div>'}
+    if(role==="cl"||role==="kl"){h+='<div class="row2" style="margin-top:14px">'+(G.d>=RANK_START?'<button class="ib" data-a="hx" data-h="gx" data-g="'+G.id+'">'+(G.x?"In Wertung aufnehmen":"Aus Rank-Wertung nehmen")+'</button>':"")+'</div>'}
   }
   ov.innerHTML=h}
 window.histQ=function(v){v=(v||"").trim().toLowerCase();var pod=$("hpod");if(pod)pod.style.display=v?"none":"";var rows=document.querySelectorAll("#hrows [data-s]");for(var i=0;i<rows.length;i++){var r=rows[i],m=!v||r.getAttribute("data-s").indexOf(v)>=0;r.style.display=(v?m:!r.hasAttribute("data-pod"))?"":"none"}};
@@ -1814,7 +1814,7 @@ function histAct(el){var a=el.getAttribute("data-h"),ov=$("hov");
   else if(a==="game"){H.from=H.v==="list"?"list":"player";H.g=el.getAttribute("data-g");H.v="game";H.gt="e";histRender()}
   else if(a==="gtab"){H.gt=el.getAttribute("data-v");histRender();return}
   else if(a==="gx"){var gg=HI().filter(function(x){return x.id===el.getAttribute("data-g")})[0];if(gg&&(role==="cl"||role==="kl")){if(gg.x)delete gg.x;else gg.x=1;save();toast(gg.x?"Aus der Wertung genommen":"Wieder in der Wertung");histRender()}return}
-  else if(a==="gdel"){if(role!=="cl"&&role!=="kl")return;var gid=el.getAttribute("data-g");if(H.del!==gid){H.del=gid;el.textContent="Wirklich löschen?";setTimeout(function(){if(H.del===gid){H.del=null;if(el.isConnected)el.textContent="Spiel löschen"}},4000);return}H.del=null;S.hist=HI().filter(function(x){return x.id!==gid});save();toast("Spiel gelöscht");H.v=H.from==="list"?"list":"player";histRender()}
+
   if(ov)ov.scrollTop=0}
 
 function sumUpdate(){
