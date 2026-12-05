@@ -56,7 +56,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 @keyframes fi{from{opacity:0}}
 .list .pn{cursor:pointer}
 .r:nth-child(odd){background:color-mix(in srgb,var(--fg) 4%,transparent)}
-.r.fu{animation:gu 1.3s}.r.fd{animation:gd 1.3s}
+.r.fu{animation:gu 1.3s}.r.fdn{animation:gd 1.3s}
 @keyframes gu{0%,60%{background:color-mix(in srgb,var(--up) 35%,transparent)}}
 @keyframes gd{0%,60%{background:color-mix(in srgb,var(--dn) 30%,transparent)}}
 .rk{width:22px;text-align:center;font-weight:800;color:var(--mut)}
@@ -1411,7 +1411,7 @@ function update(key){
     mv.className="mv"+(d>0?" u":d<0?" d":"");
     mv.textContent=d>0?"▲ "+d:d<0?"▼ "+(-d):"–";
     if(sh.rk&&sh.rk[i]!==rk[i]){
-      var up=rk[i]<sh.rk[i];row.classList.remove("fu","fd");void row.offsetWidth;row.classList.add(up?"fu":"fd");
+      var up=rk[i]<sh.rk[i];row.classList.remove("fu","fdn");void row.offsetWidth;row.classList.add(up?"fu":"fdn");
     }
     var bg=row.querySelector(".bg"),txt="",cls="";
     if(k>0){
@@ -2017,7 +2017,7 @@ document.addEventListener("click",function(e){
     var nk=el.getAttribute("data-k");
     if(role!==nk){toast("Nur der Schreiber dieses Tisches kann das");return}
     if(!ngArm[nk]){ngArm[nk]=true;el.textContent="Wirklich neu starten?";el.classList.add("dng");setTimeout(function(){if(ngArm[nk]&&el.getAttribute("data-a")==="newgame"){ngArm[nk]=false;el.textContent="Neues Spiel";el.classList.remove("dng")}},4000);return}
-    ngArm[nk]=false;S[nk]={names:[],rounds:[]};draft[nk]={};save();update(nk);return;
+    ngArm[nk]=false;arch(nk,Date.now());S[nk]={names:[],rounds:[]};draft[nk]={};save();update(nk);return;
   }
   if(a==="cst"&&cur&&cur.mode==="cell"){var nv=cur.v+parseInt(el.getAttribute("data-d"),10);if(nv<0||nv>cur.mx)return;cur.v=nv;cellPaint();return}
   if(a==="cback"){var cbk=cur?cur.key:null;if(cbk)openSheet("hist",cbk);else closeSheet();return}
