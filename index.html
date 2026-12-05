@@ -78,7 +78,8 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .big:disabled{opacity:.35}
 .err{color:var(--dn);font-size:13px;min-height:16px}
 #ov{position:fixed;inset:0;z-index:50;pointer-events:none}
-#ov .bk{position:absolute;inset:0;background:rgba(10,8,20,.5);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
+#ov .bk{position:absolute;inset:0;background:rgba(10,8,20,.62);opacity:0;transition:opacity .3s}
+body:has(#ov.on) #sync.live::before{animation:none}
 #sheet{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;max-height:88%;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.3,1);box-shadow:0 -10px 40px rgba(0,0,0,.3)}
 #ov.on{pointer-events:auto}#ov.on .bk{opacity:1}#ov.on #sheet{transform:none}
 .grab{width:42px;height:5px;border-radius:9px;background:var(--bd);margin:0 auto 10px}
@@ -449,7 +450,9 @@ input,textarea,select{font-size:16px}
 .hpt:active{transform:scale(.97)}.hpt .hx.hxb{width:58px;height:66px;margin-bottom:4px}
 .hpt b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hpt small{font-size:11.5px;font-weight:700}.hpt em{font-style:normal;font-size:11px;color:var(--mut)}
 .hpk{position:absolute;top:7px;left:9px;font-size:12px;font-weight:800;color:var(--mut)}
-.hsea{text-align:center;font-weight:800;font-size:17px;letter-spacing:.04em;margin:2px 0 14px;background:linear-gradient(90deg,#8a4fff,#ffb21f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hsea{text-align:center;font-weight:800;font-size:17px;letter-spacing:.04em;margin:2px 0 14px;background:linear-gradient(100deg,transparent 36%,rgba(255,255,255,.95) 50%,transparent 64%) 100% 0/250% 100% no-repeat,linear-gradient(90deg,#8a4fff,#ffb21f) 0 0/100% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hseaSh 3.8s ease-in-out infinite}
+@keyframes hseaSh{0%{background-position:100% 0,0 0}60%,100%{background-position:0% 0,0 0}}
+@media (prefers-reduced-motion:reduce){.hsea{animation:none}}
 .hsum{font-size:12px;color:var(--mut);margin:-6px 2px 12px}
 .hp{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 12px;margin-bottom:8px;color:var(--fg);font:inherit;text-align:left;box-shadow:var(--sh)}
 .hp:active{transform:scale(.985)}.hp .hx{width:36px;height:42px}
@@ -489,7 +492,7 @@ input,textarea,select{font-size:16px}
 .su-l{display:flex;align-items:center;gap:6px}.su-l i{font-style:normal;font-size:14px;letter-spacing:0}
 .su-g{padding:16px 0}
 .su .chips{gap:9px}
-.su .chip{padding:10px 16px;font-size:15px;font-weight:600;background:var(--card);box-shadow:0 1px 3px rgba(30,20,60,.07);transition:transform .12s,box-shadow .2s,background .2s}
+.su .chip{padding:9px 14px;font-size:15px;font-weight:500;background:var(--card);box-shadow:0 1px 3px rgba(30,20,60,.07);transition:transform .12s,box-shadow .2s,background .2s}
 .su .chip:active{transform:scale(.95)}
 .su .chip.on{background:var(--c,var(--ac));border-color:transparent;color:#161616;box-shadow:0 3px 10px color-mix(in srgb,var(--c,var(--ac)) 35%,transparent)}
 .lg.kl .su .chip.on{color:#fff}
@@ -563,7 +566,7 @@ input,textarea,select{font-size:16px}
 .rk-fs{opacity:0;transform:scale(0)}.rk-fs.on{opacity:1;animation:rkpop .7s both}
 @keyframes rkpop{0%{transform:scale(0)}65%{transform:scale(1.25)}100%{transform:scale(1)}}
 .rk-1{font:900 22px system-ui;color:#fff;background:#c8102e;border:2px solid #ffd54a;border-radius:30px;padding:6px 18px;box-shadow:0 0 16px #ff9d00}
-.rk-bs{position:absolute;left:24px;right:24px;bottom:max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:center;opacity:0;pointer-events:none;transition:opacity .5s}.rk-bs.on{opacity:1;pointer-events:auto}
+.rk-wbs{position:absolute;left:24px;right:24px;bottom:max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:center;opacity:0;pointer-events:none;transition:opacity .5s}.rk-wbs.on{opacity:1;pointer-events:auto}
 @keyframes rkpu{to{transform:scale(1.08)}}
 .rk-wd{font-size:18px;font-weight:700;margin-bottom:12px;color:#cfe0ff}
 .rk-win .big{max-width:340px;background:#ffd54a;color:#2a1a00;margin:0}.rk-win .big.sec{background:rgba(255,255,255,.14);color:#fff}
@@ -571,7 +574,7 @@ input,textarea,select{font-size:16px}
 @keyframes rkfall{to{transform:translateY(110vh) rotate(540deg)}}
 
 /* Startmenü: Namensfelder behalten ihre Größe, die Nummer sitzt als Marke an der Ecke */
-.su .chip,.su .chip.on{padding:10px 16px;font-weight:600}
+.su .chip,.su .chip.on{padding:9px 14px;font-weight:500}
 .chip .cn{position:absolute;top:-7px;left:-5px;margin:0;min-width:19px;height:19px;font-size:11px;border:2px solid var(--card);box-sizing:border-box;z-index:2}
 
 /* Risiko: Karten wie echte Spielkarten */
@@ -631,7 +634,8 @@ input,textarea,select{font-size:16px}
 .sl-fl{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none}
 .sl-fl.on{animation:slfl .9s ease-out both}
 @keyframes slfl{0%{opacity:.85}100%{opacity:0}}
-.sl .rk-bs{z-index:6}
+.sl .rk-wbs{z-index:6}
+.gr{box-sizing:border-box;max-width:100%}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head>
 <body><main>
 <header><span class="hl"><h1>🧙 Wizard Liga</h1><span id="sync" class="live">live</span><button class="hbtn" data-a="hx" data-h="open" aria-label="Historie" title="Historie">📜</button></span><span class="seg3" id="seg3"><button class="rp" data-a="setrole" data-r="z" aria-label="Zuschauer"><i>👀</i><span class="rt2"><span class="rin"><small>Rolle</small><b>Zuschauer</b></span></span></button><button class="rp" data-a="setrole" data-r="cl" aria-label="Schreiber Championsleague"><i>✍️🏆</i><span class="rt2"><span class="rin"><small>Rolle</small><b>Championsleague</b></span></span></button><button class="rp" data-a="setrole" data-r="kl" aria-label="Schreiber Kreisliga"><i>✍️⚽</i><span class="rt2"><span class="rin"><small>Rolle</small><b>Kreisliga</b></span></span></button></span></header>
@@ -1673,7 +1677,7 @@ function HI(){if(!S.hist)S.hist=[];var late=Date.now()>=RANK_START,n=S.hist.leng
   S.hist=S.hist.filter(function(g){return !g.test&&!(late&&g.d<RANK_START)});
   if(S.hist.length!==n&&!HI.q){HI.q=1;setTimeout(function(){HI.q=0;try{save()}catch(e){}},50)}
   return S.hist}
-function HR(){return HI().filter(function(g){return g.d>=RANK_START})}
+function HR(){return HI().filter(function(g){return g.d>=RANK_START&&!g.x})}
 function arch(k,d){var T=S[k];if(!T||!T.names||!T.names.length||T.rounds.length<nr(T))return;var id=d+k;if(HI().some(function(h){return h.id===id}))return;var c=JSON.parse(JSON.stringify(T));delete c.redo;delete c.next;HI().push({id:id,d:d,k:k,T:c})}
 function outc(T,k,i){var t=totals(T,T.rounds.length),n=t.length,o=t.map(function(_,j){return j}).sort(function(a,b){return t[b]-t[a]}),pl=1+t.filter(function(y){return y>t[i]}).length,r={pl:pl,pts:t[i]};
   if(k==="cl"){if(t[i]<=t[o[n-2]]){r.c="r";r.l="ABSTIEG";r.rr=t[i]<=t[o[n-1]]?-50:-30}else if(pl===1){r.c="g";r.l="SIEG";r.rr=90}else{r.c="n";r.l="KLASSENERHALT";r.rr=[75,60,50][Math.min(Math.max(pl-2,0),2)]}}
@@ -1757,12 +1761,22 @@ function rulesHtml(){var rw=function(c,a,b){return '<div class="rr2 c'+c+'"><spa
   +'<div class="rcard"><h4>⚽ Kreisliga</h4>'+rw("g","Platz 1 · Aufstieg","+70 RR")+rw("g","Platz 2 · Aufstieg","+60 RR")+rw("n","Mittelfeld","+45 RR")+rw("n","Vorletzter","+30 RR")+rw("r","Letzter","−30 RR")+'</div>'
   +'<div class="rcard nb"><h4>🪜 Ränge</h4><div class="lad">'+TIERS.map(function(t,i){var rk=i===6?RK(1200):{c:t[1],d:2,ix:i};return '<div class="lr">'+hex(rk,1)+'<span>'+t[0]+'</span><small>ab '+i*200+' RR</small></div>'}).join("")+'</div><small class="lns">Eisen bis Diamant haben je 2 Stufen. Ab 1200 RR bist du Zauberer, der höchste Rang.</small></div>'
   +'</div>'}
+function gamesHtml(){
+  var L=HI().slice().sort(function(a,b){return b.d-a.d});
+  if(!L.length)return '<div class="note">Noch keine Spiele gespeichert. Fertige Spiele landen hier, sobald ihr „Neues Spiel“, „Tisch zurücksetzen“ oder „Auf-/Abstieg übernehmen“ drückt.</div>';
+  var h='<div class="hsum" style="margin-top:0">'+L.length+' Spiele · '+L.filter(function(g){return g.d>=RANK_START&&!g.x}).length+' in der Wertung</div>',day="";
+  L.forEach(function(g){
+    var dd=hDate(g.d);if(dd!==day){day=dd;h+='<div class="hlab" style="margin-top:12px"><span>'+dd+'</span></div>'}
+    var T=g.T,tt=totals(T,T.rounds.length),ord=T.names.map(function(_,i){return i}).sort(function(a,b){return tt[b]-tt[a]}),ct=g.d>=RANK_START&&!g.x;
+    h+='<button class="gr c'+(ct?"g":"n")+'" data-a="hx" data-h="game" data-g="'+g.id+'"><span class="av">'+(g.k==="cl"?"🏆":"⚽")+'</span><span class="gc"><b class="gl">'+new Date(g.d).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+' Uhr · '+(g.k==="cl"?"Championsleague":"Kreisliga")+'</b><small>'+ord.map(function(i){return esc(T.names[i])+" "+tt[i]}).join(" · ")+'</small></span><span class="gd">'+(ct?"":"nicht gewertet")+'</span></button>'
+  });
+  return h}
 function histRender(){var ov=$("hov");if(!ov){ov=document.createElement("div");ov.id="hov";ov.className="hov";document.body.appendChild(ov)}ov.classList.add("on");document.documentElement.style.overflow="hidden";
   var h='',tabs=function(list,cur,act){return '<div class="seg vtabs">'+list.map(function(t){return '<button class="sg'+(cur===t[0]?" on":"")+'" data-a="hx" data-h="'+act+'" data-v="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div>'};
   if(H.v==="list"){
     var nm={};HR().forEach(function(g){g.T.names.forEach(function(n){nm[n]=1})});var P=Object.keys(nm).map(function(n){var q=pgames(n);return {n:n,q:q}}).sort(function(a,b){return b.q.R-a.q.R||b.q.L.length-a.q.L.length});
-    h='<div class="hh"><button class="hb" data-a="hx" data-h="close">✕</button><b>📜 Historie</b><button class="hb hi" data-a="hx" data-h="rules" aria-label="Regeln" title="Regeln und Rank-System">i</button></div><div class="hsea">✨ Zauberliga · Saison 1 ✨</div>';
-    if(!P.length)h+='<div class="note">Noch keine Spiele in der Wertung. Sobald ihr „Auf-/Abstieg übernehmen“ drückt, werden beide Tische hier gespeichert.</div>';
+    h='<div class="hh"><button class="hb" data-a="hx" data-h="close">✕</button><b>📜 Historie</b><button class="hb hi" data-a="hx" data-h="rules" aria-label="Regeln" title="Regeln und Rank-System">i</button></div><div class="hsea">✨ Zauberliga · Saison 1 ✨</div>'+tabs([["r","Rangliste"],["g","Spiele"]],H.lt==="g"?"g":"r","ltab");
+    if(H.lt==="g")h+=gamesHtml();else if(!P.length)h+='<div class="note">Noch keine Spiele in der Wertung. Sobald ihr „Auf-/Abstieg übernehmen“ drückt, werden beide Tische hier gespeichert.</div>';
     else{var form=function(q){return q.L.slice(-5).map(function(g){return '<i class="fd" style="background:'+HC[g.o.c]+'"></i>'}).join("")},two=P.length>=3;
       h+='<div class="hsum" style="margin-top:0">'+P.length+' Spieler · '+HR().length+' Spiele in der Wertung</div>';
       if(two)h+='<div class="hpg3" id="hpod">'+P.slice(0,3).map(function(x,i){var rk=RK(x.q.R);return '<button class="hpt" data-a="hx" data-h="pl" data-n="'+esc(x.n)+'"><span class="hpk">'+["🥇","🥈","🥉"][i]+'</span>'+hex(rk,1)+'<b>'+esc(x.n)+'</b><small style="color:'+rk.c+'">'+rk.n+(rk.top?"":" "+rk.d)+'</small><em>'+rk.rr+' RR</em><span class="fm">'+form(x.q)+'</span></button>'}).join("")+'</div>';
@@ -1782,9 +1796,10 @@ function histRender(){var ov=$("hov");if(!ov){ov=document.createElement("div");o
     else h+=diaHtml(L,rk);
   }else{
     var G=HI().filter(function(x){return x.id===H.g})[0];if(!G){H.v="list";return histRender()}var T=G.T;
-    h='<div class="hh"><button class="hb" data-a="hx" data-h="back">‹</button><b>'+lgName(G.k)+' · '+hDate(G.d)+'</b></div><div class="note" style="margin-bottom:6px">Nur ansehen – nicht bearbeitbar</div>'+tabs([["e","Ergebnis"],["b","Block"],["s","Statistik"],["c","Diagramm"]],H.gt,"gtab");
+    h='<div class="hh"><button class="hb" data-a="hx" data-h="back">‹</button><b>'+lgName(G.k)+' · '+hDate(G.d)+'</b></div><div class="note" style="margin-bottom:6px">Nur ansehen – nicht bearbeitbar'+(G.x||G.d<RANK_START?" · ⛔ nicht in der Wertung":"")+'</div>'+tabs([["e","Ergebnis"],["b","Block"],["s","Statistik"],["c","Diagramm"]],H.gt,"gtab");
     if(H.gt==="b")h+=blockHtml(T,null);else if(H.gt==="s")h+=statsHtml(T);else if(H.gt==="c")h+=chartHtml(T);
     else{var tt=totals(T,T.rounds.length);h+=T.names.map(function(n,i){return {n:n,i:i}}).sort(function(a,b){return tt[b.i]-tt[a.i]}).map(function(x){var o=outc(T,G.k,x.i);return gRow(o,esc(x.n),o.l,o.pts+" Pkt")}).join("")}
+    if(role==="cl"||role==="kl"){h+='<div class="row2" style="margin-top:14px">'+(G.d>=RANK_START?'<button class="ib" data-a="hx" data-h="gx" data-g="'+G.id+'">'+(G.x?"In Wertung aufnehmen":"Aus Rank-Wertung nehmen")+'</button>':"")+'<button class="ib dng" data-a="hx" data-h="gdel" data-g="'+G.id+'">Spiel löschen</button></div>'}
   }
   ov.innerHTML=h}
 window.histQ=function(v){v=(v||"").trim().toLowerCase();var pod=$("hpod");if(pod)pod.style.display=v?"none":"";var rows=document.querySelectorAll("#hrows [data-s]");for(var i=0;i<rows.length;i++){var r=rows[i],m=!v||r.getAttribute("data-s").indexOf(v)>=0;r.style.display=(v?m:!r.hasAttribute("data-pod"))?"":"none"}};
@@ -1798,6 +1813,8 @@ function histAct(el){var a=el.getAttribute("data-h"),ov=$("hov");
   else if(a==="tab"){H.t=el.getAttribute("data-v");histRender();return}
   else if(a==="game"){H.from=H.v==="list"?"list":"player";H.g=el.getAttribute("data-g");H.v="game";H.gt="e";histRender()}
   else if(a==="gtab"){H.gt=el.getAttribute("data-v");histRender();return}
+  else if(a==="gx"){var gg=HI().filter(function(x){return x.id===el.getAttribute("data-g")})[0];if(gg&&(role==="cl"||role==="kl")){if(gg.x)delete gg.x;else gg.x=1;save();toast(gg.x?"Aus der Wertung genommen":"Wieder in der Wertung");histRender()}return}
+  else if(a==="gdel"){if(role!=="cl"&&role!=="kl")return;var gid=el.getAttribute("data-g");if(H.del!==gid){H.del=gid;el.textContent="Wirklich löschen?";setTimeout(function(){if(H.del===gid){H.del=null;if(el.isConnected)el.textContent="Spiel löschen"}},4000);return}H.del=null;S.hist=HI().filter(function(x){return x.id!==gid});save();toast("Spiel gelöscht");H.v=H.from==="list"?"list":"player";histRender()}
   if(ov)ov.scrollTop=0}
 
 function sumUpdate(){
@@ -1895,7 +1912,7 @@ function rkWin(){
   var sy=['<b class="s7">7</b>','<b class="sbar">BAR</b>',"🍒","🔔","🍇","⭐"],len=[16,22,28,34,46],dur=[1900,2500,3100,3700,7200],st0=[80,160,240,320,400],r,k,h="";
   for(r=0;r<5;r++){var st="";for(k=0;k<len[r];k++)st+="<div>"+(k===len[r]-1?'<i class="sl-sun"></i>':sy[Math.floor(Math.random()*sy.length)])+"</div>";
     h+='<div class="sl-w"><div class="sl-s" data-n="'+len[r]+'" style="transition:transform '+dur[r]+'ms '+(r===4?"cubic-bezier(.24,.38,.3,1)":"cubic-bezier(.12,.8,.2,1)")+' '+st0[r]+'ms">'+st+'</div></div>'}
-  w.innerHTML='<div class="sl-lt"></div><div class="rk-wt">6 TREFFER!</div><div class="sl-m"><div class="sl-rl">'+h+'</div></div><div class="sl-t"><span>1 FREISPIEL</span><span>GEWONNEN</span></div><div class="sl-fl"></div><div class="rk-bs"><button class="big" data-a="rkspin">🎡 Rad nochmal drehen</button><button class="big sec" data-a="rkagain">🃏 Nochmal riskieren</button></div>';
+  w.innerHTML='<div class="sl-lt"></div><div class="rk-wt">6 TREFFER!</div><div class="sl-m"><div class="sl-rl">'+h+'</div></div><div class="sl-t"><span>1 FREISPIEL</span><span>GEWONNEN</span></div><div class="sl-fl"></div><div class="rk-wbs"><button class="big" data-a="rkspin">🎡 Rad nochmal drehen</button><button class="big sec" data-a="rkagain">🃏 Nochmal riskieren</button></div>';
   el.appendChild(w);
   /* Lichterkette am Rand: wenige Punkte, nur Deckkraft animiert, damit nichts ruckelt */
   var lt=w.querySelector(".sl-lt"),W=w.clientWidth,H=w.clientHeight,m=9,gap=24,pts=[],x,y;
@@ -1913,7 +1930,7 @@ function rkWin(){
     [].forEach.call(ws,function(x){x.classList.remove("gl","gl4");x.classList.add("hit")});w.classList.remove("tease");w.classList.add("won");
     var f=w.querySelector(".sl-fl");f.classList.add("on");
     setTimeout(function(){var t=w.querySelector(".sl-t");if(t)t.classList.add("on")},300);
-    setTimeout(function(){w.querySelector(".rk-bs").classList.add("on")},1500);
+    setTimeout(function(){w.querySelector(".rk-wbs").classList.add("on")},1500);
     if(!calm)rkFire(w);
   },dur[4]+st0[4]+150);
 }
